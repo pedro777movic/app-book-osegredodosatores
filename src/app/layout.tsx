@@ -22,8 +22,8 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <SettingsProvider>
-          {children}
-          <Toaster />
+            {children}
+            <Toaster />
         </SettingsProvider>
       </body>
     </html>

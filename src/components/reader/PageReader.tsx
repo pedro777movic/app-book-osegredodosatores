@@ -121,7 +121,7 @@ export function PageReader({ pages, module }: { pages: Page[], module: ImagePlac
       
       {/* Controls */}
       <div className="fixed top-4 right-4 z-10">
-        <Button variant="ghost" size="icon" onClick={() => router.push('/')}>
+        <Button variant="ghost" size="icon" onClick={() => router.push('/home')}>
           <X className="h-6 w-6" />
           <span className="sr-only">Fechar Leitor</span>
         </Button>
