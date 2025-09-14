@@ -20,9 +20,9 @@ export default function LoginPage() {
     e.preventDefault();
     setIsLoading(true);
 
-    // Simulação de autenticação
+    // Simulação de autenticação com credenciais fixas
     setTimeout(() => {
-      if (email && password) {
+      if (email === 'cliente713@osegredo.com' && password === 'osegredo69') {
         toast({
           title: "Login bem-sucedido!",
           description: "Redirecionando...",
@@ -32,7 +32,7 @@ export default function LoginPage() {
         toast({
           variant: "destructive",
           title: "Erro de Login",
-          description: "Por favor, preencha o e-mail e a senha.",
+          description: "E-mail ou senha incorretos.",
         });
         setIsLoading(false);
       }
