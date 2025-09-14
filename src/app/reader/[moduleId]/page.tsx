@@ -1,4 +1,4 @@
-import { PageReader } from '@/components/reader/PageReader';
+import { ReaderContent } from '@/components/reader/ReaderContent';
 import { pages } from '@/lib/content';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { notFound } from 'next/navigation';
@@ -11,7 +11,7 @@ export default function ReaderPage({ params }: { params: { moduleId: string } })
 
   return (
     <div className="bg-background">
-      <PageReader pages={pages} module={module} />
+      <ReaderContent pages={pages} module={module} />
     </div>
   );
 }
