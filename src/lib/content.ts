@@ -1,4 +1,3 @@
-
 type Page = {
   pageNumber: number;
   title: string;
@@ -39,8 +38,6 @@ export const pages: Page[] = [
   {
     pageNumber: 7,
     title: 'Conclusão',
-    content: `## CONCLUSÃO – TORNE-SE O ATOR PRINCIPAL DA SUA VIDA\n\nAgora você conhece os segredos que raramente saem dos bastidores. O que parecia inalcançável é, na verdade, fruto de mente treinada, corpo preparado e foco total na parceira.\n\nEsses segredos não pertencem apenas aos atores pornôs. Eles pertencem a qualquer homem disposto a assumir controle e elevar sua performance.\n\nA pergunta é: você está pronto para deixar de ser espectador e se tornar o ator principal da sua vida íntima?`,
-  },
+    content: `## CONCLUSÃO – TORNE-SE O ATOR PRINCIPAL DA SUA VIDA\n\nAgora você conhece os segredos que raramente saem dos bastidores. O que parecia inalcançável é, na verdade, fruto de mente treinada, corpo preparado e foco total na parceira.\n\nEsses segredos não pertencem apenas aos atores pornôs. Eles pertencem a qualquer homem disposto a assumir controle e elevar sua performance.\n\nA pergunta é: você está pronto para deixar de ser espectador e se tornar o ator principal da sua vida íntima?`
+  }
 ];
-
-    
