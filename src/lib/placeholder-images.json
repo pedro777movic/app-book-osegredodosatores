@@ -1,3 +1,16 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "module-1",
+      "description": "Módulo 1: A Arte da Sedução",
+      "imageUrl": "https://picsum.photos/seed/module1/1080/1600",
+      "imageHint": "sensual couple"
+    },
+    {
+      "id": "module-2",
+      "description": "Módulo 2: Performance e Resistência",
+      "imageUrl": "https://picsum.photos/seed/module2/1080/1600",
+      "imageHint": "athletic man"
+    }
+  ]
 }
