@@ -21,9 +21,6 @@ export function Header() {
         <Button asChild variant="ghost" size="sm" className="text-xs sm:text-sm">
           <Link href="/home">Continuar Lendo</Link>
         </Button>
-        <Button asChild variant="ghost" size="sm" className="text-xs sm:text-sm">
-          <Link href="/settings">Configurações</Link>
-        </Button>
         <Button variant="ghost" size="sm" className="text-xs sm:text-sm" onClick={handleLogout}>
           <LogOut className="mr-1 h-4 w-4" />
           Sair
