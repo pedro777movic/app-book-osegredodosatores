@@ -8,6 +8,7 @@ import type { ImagePlaceholder } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { useSettings } from '@/contexts/SettingsContext';
+import { Separator } from '@/components/ui/separator';
 
 type Page = {
   pageNumber: number;
@@ -70,6 +71,24 @@ export function ReaderContent({ pages, module }: { pages: Page[], module: ImageP
     };
   }, [module.id, debouncedSaveProgress]);
 
+  const renderContent = (content: string) => {
+    return content.split('\n\n').map((paragraph, i) => {
+      if (paragraph.startsWith('##')) {
+        const level = (paragraph.match(/#/g) || []).length;
+        const text = paragraph.replace(/#/g, '').trim();
+        const Tag = `h${level}` as keyof JSX.IntrinsicElements;
+        return <Tag key={i} className={`font-headline text-accent/80 mt-8 mb-4 ${level === 2 ? 'text-3xl' : 'text-2xl'}`}>{text}</Tag>;
+      }
+      if (paragraph.startsWith('>')) {
+        return <blockquote key={i} className="border-l-4 border-accent pl-4 italic my-4 text-muted-foreground">{paragraph.substring(1).trim()}</blockquote>
+      }
+      if (paragraph.startsWith('* ')) {
+        return <ul key={i} className="list-disc list-inside my-4 space-y-2">{paragraph.split('\n').map((item, j) => <li key={j}>{item.replace('* ', '')}</li>)}</ul>
+      }
+      return <p key={i}>{paragraph.replace(/(\*\*|__)(.*?)\1/g, '<strong>$2</strong>')}</p>
+    })
+  };
+
   return (
     <div className="bg-background text-foreground/90 font-body">
       <div className="fixed top-0 left-0 right-0 z-20 flex items-center p-4 bg-background/80 backdrop-blur-sm">
@@ -89,10 +108,10 @@ export function ReaderContent({ pages, module }: { pages: Page[], module: ImageP
               className="prose prose-invert max-w-none text-foreground/90 leading-relaxed text-justify" 
               style={{ fontSize: `${fontSize}px`, lineHeight: 1.6 }}
             >
-                {pages.map(page => (
+                {pages.map((page, index) => (
                     <div key={page.pageNumber} className="mb-8">
-                         <h2 className="text-2xl font-headline text-accent/80 mb-4">{page.title}</h2>
-                         {page.content.split('\n\n').map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+                         {renderContent(page.content).map((el, i) => <div key={i}>{el}</div>)}
+                         {index < pages.length -1 && <Separator className="my-12 bg-border/40" />}
                     </div>
                 ))}
             </div>
