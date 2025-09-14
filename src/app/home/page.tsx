@@ -38,7 +38,7 @@ export default function HomePage() {
                           data-ai-hint={image.imageHint}
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-                        <h2 className="absolute bottom-6 left-6 right-6 text-3xl font-headline font-bold text-white z-10 drop-shadow-md">
+                        <h2 className="absolute bottom-6 left-6 right-6 text-2xl sm:text-3xl font-headline font-bold text-white z-10 drop-shadow-md">
                           {image.description}
                         </h2>
                       </CardContent>

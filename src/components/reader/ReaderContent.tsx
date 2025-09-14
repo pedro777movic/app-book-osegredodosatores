@@ -77,7 +77,7 @@ export function ReaderContent({ pages, module }: { pages: Page[], module: ImageP
         const level = (paragraph.match(/#/g) || []).length;
         const text = paragraph.replace(/#/g, '').trim();
         const Tag = `h${level}` as keyof JSX.IntrinsicElements;
-        return <Tag key={i} className={`font-headline text-accent/80 mt-8 mb-4 ${level === 2 ? 'text-3xl' : 'text-2xl'}`}>{text}</Tag>;
+        return <Tag key={i} className={`font-headline text-accent/80 mt-8 mb-4 ${level === 2 ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'}`}>{text}</Tag>;
       }
       if (paragraph.startsWith('>')) {
         return <blockquote key={i} className="border-l-4 border-accent pl-4 italic my-4 text-muted-foreground">{paragraph.substring(1).trim()}</blockquote>
@@ -85,7 +85,10 @@ export function ReaderContent({ pages, module }: { pages: Page[], module: ImageP
       if (paragraph.startsWith('* ')) {
         return <ul key={i} className="list-disc list-inside my-4 space-y-2">{paragraph.split('\n').map((item, j) => <li key={j}>{item.replace('* ', '')}</li>)}</ul>
       }
-      return <p key={i}>{paragraph.replace(/(\*\*|__)(.*?)\1/g, '<strong>$2</strong>')}</p>
+       if (paragraph.startsWith('---')) {
+        return <Separator key={i} className="my-12 bg-border/40" />;
+      }
+      return <p key={i}>{paragraph}</p>
     })
   };
 
@@ -103,7 +106,7 @@ export function ReaderContent({ pages, module }: { pages: Page[], module: ImageP
 
       <div ref={contentRef} className="h-screen w-full overflow-y-auto pt-20 pb-10 scroll-smooth">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h1 className="text-4xl font-headline text-accent mb-8 text-center">{module.description}</h1>
+            <h1 className="text-3xl sm:text-4xl font-headline text-accent mb-8 text-center">{module.description}</h1>
             <div 
               className="prose prose-invert max-w-none text-foreground/90 leading-relaxed text-justify" 
               style={{ fontSize: `${fontSize}px`, lineHeight: 1.6 }}
