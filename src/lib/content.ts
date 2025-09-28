@@ -8,7 +8,7 @@ export const pages: Page[] = [
   {
     pageNumber: 1,
     title: 'Capa',
-    content: `# 📕 O SEGREDO Nº1 DOS ATORES PORNÔ\n\nAlta Performance Sexual Natural – Revelações Exclusivas dos Bastidores da Indústria Adulta`,
+    content: `📕 O SEGREDO Nº1 DOS ATORES PORNÔ\n\nAlta Performance Sexual Natural – Revelações Exclusivas dos Bastidores da Indústria Adulta`,
   },
   {
     pageNumber: 2,
