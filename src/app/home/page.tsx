@@ -13,7 +13,7 @@ export default function HomePage() {
           Descubra os Segredos
         </h1>
         <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-12 animate-fade-in-up">
-          Torne-se uma potência sexual como ela nunca viu: dois módulos exclusivos para lhe dar outra percepção sobre performance e prazer. Arraste para explorar.
+          Torne-se a potência sexual como ela nunca viu: módulos exclusivos para dar outra percepção sobre performance e prazer. Arraste para explorar.
         </p>
         <Carousel
           opts={{
