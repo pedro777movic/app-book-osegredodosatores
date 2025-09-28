@@ -72,6 +72,21 @@ export function ReaderContent({ pages, module }: { pages: Page[], module: ImageP
   }, [module.id, debouncedSaveProgress]);
 
   const renderContent = (content: string) => {
+    // Process paragraphs and bolding/italics
+    const processParagraph = (paragraph: string, key: number) => {
+      const parts = paragraph.split(/(\*\*.*?\*\*)/g);
+      return (
+        <p key={key}>
+          {parts.map((part, i) => {
+            if (part.startsWith('**') && part.endsWith('**')) {
+              return <em key={i}>{part.slice(2, -2)}</em>;
+            }
+            return part;
+          })}
+        </p>
+      );
+    };
+  
     return content.split('\n\n').map((paragraph, i) => {
       if (paragraph.startsWith('##')) {
         const level = (paragraph.match(/#/g) || []).length;
@@ -88,7 +103,7 @@ export function ReaderContent({ pages, module }: { pages: Page[], module: ImageP
        if (paragraph.startsWith('---')) {
         return <Separator key={i} className="my-12 bg-border/40" />;
       }
-      return <p key={i}>{paragraph}</p>
+      return processParagraph(paragraph, i);
     })
   };
 
