@@ -74,12 +74,12 @@ export function ReaderContent({ pages, module }: { pages: Page[], module: ImageP
   const renderContent = (content: string) => {
     // Process paragraphs and bolding/italics
     const processParagraph = (paragraph: string, key: number) => {
-      const parts = paragraph.split(/(\*\*.*?\*\*)/g);
+      const parts = paragraph.split(/(\*.*?\*)/g);
       return (
         <p key={key}>
           {parts.map((part, i) => {
-            if (part.startsWith('**') && part.endsWith('**')) {
-              return <em key={i}>{part.slice(2, -2)}</em>;
+            if (part.startsWith('*') && part.endsWith('*')) {
+              return <em key={i}>{part.slice(1, -1)}</em>;
             }
             return part;
           })}
