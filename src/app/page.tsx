@@ -12,8 +12,8 @@ import { Loader2 } from 'lucide-react';
 export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('cliente713@osegredo.com');
+  const [password, setPassword] = useState('osegredo69');
   const [isLoading, setIsLoading] = useState(false);
 
   const handleLogin = (e: React.FormEvent) => {
@@ -40,7 +40,10 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-background">
+    <div className="flex flex-col items-center justify-center min-h-screen bg-background p-4">
+      <h1 className="text-3xl sm:text-4xl md:text-5xl font-headline text-accent mb-8 text-center drop-shadow-md">
+        O Segredo Nº1 Dos Atores Pornô
+      </h1>
       <Card className="w-full max-w-md mx-4 shadow-lg">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl sm:text-3xl font-headline">Bem-vindo de volta</CardTitle>
