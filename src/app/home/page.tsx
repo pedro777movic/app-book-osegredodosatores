@@ -48,8 +48,8 @@ export default function HomePage() {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious className="hidden sm:inline-flex text-foreground bg-background/50 hover:bg-accent hover:text-accent-foreground" />
-          <CarouselNext className="hidden sm:inline-flex text-foreground bg-background/50 hover:bg-accent hover:text-accent-foreground" />
+          <CarouselPrevious className="inline-flex left-2 text-foreground bg-background/50 hover:bg-accent hover:text-accent-foreground" />
+          <CarouselNext className="inline-flex right-2 text-foreground bg-background/50 hover:bg-accent hover:text-accent-foreground" />
         </Carousel>
       </div>
     </PageWrapper>
